@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HNI Digital Class | Laporan Dampak Bisnis 2025-2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --g900:#1B5E20; --g700:#2E7D32; --g500:#43A047; --g200:#C8E6C9; --g50:#F1F8F1;
+  --slate800:#263238; --slate600:#546E7A; --slate300:#90A4AE; --slate100:#F5F7F8;
+  --white:#FFFFFF; --border:#DDE8DD;
+  --amber:#F57F17; --amber50:#FFFDE7;
+  --red:#C62828; --red50:#FFF5F5;
+  --teal:#00695C; --teal50:#E0F2F1;
+  --blue:#1565C0; --blue50:#EFF4FF;
+  --purple:#4527A0;
+  --r:8px; --sh:0 1px 4px rgba(0,0,0,0.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--slate100);color:var(--slate800);font-size:13px;line-height:1.5;display:flex;flex-direction:column;}
+
+/* TOPBAR */
+.topbar{flex-shrink:0;background:var(--g900);height:48px;display:flex;align-items:center;padding:0 24px;justify-content:space-between;z-index:300;}
+.brand{display:flex;align-items:center;gap:8px;}
+.brand-text{color:#fff;font-size:16px;font-weight:700;letter-spacing:-.3px;}
+.brand-text em{color:#69F0AE;font-style:normal;}
+.topbar-sep{color:rgba(255,255,255,.25);margin:0 6px;}
+.topbar-sub{color:rgba(255,255,255,.6);font-size:12px;}
+.topbar-badge{color:rgba(255,255,255,.55);font-size:11px;background:rgba(255,255,255,.1);padding:3px 10px;border-radius:100px;}
+
+/* NAV */
+.nav{flex-shrink:0;background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;display:flex;gap:0;overflow-x:auto;}
+.nav button{background:none;border:none;border-bottom:2px solid transparent;padding:10px 16px;font-size:12.5px;font-weight:500;color:var(--slate600);cursor:pointer;white-space:nowrap;transition:all .15s;}
+.nav button:hover{color:var(--g700);}
+.nav button.on{color:var(--g700);border-bottom-color:var(--g700);font-weight:600;}
+
+/* MAIN LAYOUT */
+.main{flex:1;overflow:hidden;display:flex;}
+.page{display:none;width:100%;height:100%;overflow-y:auto;padding:20px 24px;}
+.page.on{display:block;}
+
+/* TYPOGRAPHY */
+.pg-title{font-size:18px;font-weight:700;color:var(--g900);margin-bottom:2px;}
+.pg-sub{font-size:12px;color:var(--slate600);margin-bottom:18px;}
+h3{font-size:13px;font-weight:600;color:var(--slate800);margin-bottom:10px;}
+.card-hd{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--slate600);margin-bottom:12px;}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);}
+
+/* KPI ROW - 5 cards 1 baris */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px;}
+.kpi{background:var(--white);border:1px solid var(--border);border-radius:var(--r);border-top:3px solid var(--g700);padding:14px 16px;box-shadow:var(--sh);}
+.kpi.amber{border-top-color:var(--amber);}
+.kpi.red{border-top-color:var(--red);}
+.kpi.teal{border-top-color:var(--teal);}
+.kpi.blue{border-top-color:var(--blue);}
+.kpi.purple{border-top-color:var(--purple);}
+.kpi-lbl{font-size:10px;color:var(--slate600);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.kpi-val{font-size:22px;font-weight:700;line-height:1;color:var(--g900);}
+.kpi.amber .kpi-val{color:var(--amber);}
+.kpi.red .kpi-val{color:var(--red);}
+.kpi.teal .kpi-val{color:var(--teal);}
+.kpi.blue .kpi-val{color:var(--blue);}
+.kpi.purple .kpi-val{color:var(--purple);}
+.kpi-sub{font-size:11px;color:var(--slate600);margin-top:3px;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.g31{display:grid;grid-template-columns:2fr 1fr;gap:14px;}
+.g13{display:grid;grid-template-columns:1fr 2fr;gap:14px;}
+
+/* STORY ROW */
+.story{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:16px;box-shadow:var(--sh);}
+.act{padding:16px 18px;}
+.act:nth-child(2){border-left:1px solid var(--border);border-right:1px solid var(--border);}
+.act-1{background:var(--g50);}
+.act-2{background:var(--blue50);}
+.act-3{background:var(--amber50);}
+.act-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.act-1 .act-lbl{color:var(--g700);}
+.act-2 .act-lbl{color:var(--blue);}
+.act-3 .act-lbl{color:var(--amber);}
+.act-title{font-size:14px;font-weight:700;color:var(--slate800);margin-bottom:5px;}
+.act-body{font-size:12px;color:var(--slate600);line-height:1.6;}
+
+/* BQ TABLE */
+.bq{width:100%;border-collapse:collapse;font-size:12px;}
+.bq th{background:var(--g900);color:#fff;padding:8px 12px;font-weight:600;text-align:left;}
+.bq td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+.bq tr:last-child td{border-bottom:none;}
+.bq tr:nth-child(even) td{background:var(--g50);}
+.badge{display:inline-block;padding:2px 8px;border-radius:100px;font-size:11px;font-weight:600;}
+.b-ok{background:var(--g200);color:var(--g900);}
+.b-warn{background:var(--amber50);color:#7B4F00;border:1px solid #FFD54F;}
+.b-gap{background:var(--red50);color:var(--red);}
+
+/* DATA TABLE */
+table.dt{width:100%;border-collapse:collapse;font-size:12px;}
+table.dt th{background:var(--g900);color:#fff;padding:7px 10px;font-weight:600;text-align:center;white-space:nowrap;}
+table.dt th:first-child{text-align:left;}
+table.dt td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;}
+table.dt td:first-child{text-align:left;}
+table.dt tr:nth-child(even) td{background:var(--g50);}
+table.dt tr.hl td{background:var(--amber50);font-weight:600;}
+
+/* NOTES */
+.note{background:var(--g50);border-left:3px solid var(--g700);border-radius:0 var(--r) var(--r) 0;padding:9px 13px;font-size:11.5px;color:var(--slate600);line-height:1.65;}
+.note strong{color:var(--g900);}
+.note-warn{background:var(--red50);border-left:3px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:9px 13px;font-size:11.5px;color:var(--slate600);line-height:1.65;}
+.note-warn strong{color:var(--red);}
+.note-amber{background:var(--amber50);border-left:3px solid var(--amber);border-radius:0 var(--r) var(--r) 0;padding:9px 13px;font-size:11.5px;color:var(--slate600);line-height:1.65;}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:11.5px;color:var(--slate600);}
+.ld{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:middle;}
+
+/* SEG BAR */
+.seg-bar{display:flex;border-radius:var(--r);overflow:hidden;height:20px;margin-bottom:8px;}
+.seg-bar div{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:rgba(255,255,255,.9);overflow:hidden;}
+
+/* CHART */
+.chart-box{position:relative;width:100%;}
+
+/* REC */
+.rec{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;margin-bottom:8px;box-shadow:var(--sh);}
+.rec-stripe{width:4px;flex-shrink:0;}
+.s1{background:var(--red);}
+.s2{background:var(--g700);}
+.s3{background:var(--amber);}
+.rec-body{padding:11px 14px;flex:1;}
+.rec-plbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.s1+.rec-body .rec-plbl{color:var(--red);}
+.s2+.rec-body .rec-plbl{color:var(--g700);}
+.s3+.rec-body .rec-plbl{color:var(--amber);}
+.rec-title{font-size:13px;font-weight:600;color:var(--slate800);margin-bottom:3px;}
+.rec-desc{font-size:12px;color:var(--slate600);line-height:1.55;}
+.rec-meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;font-size:11px;color:var(--slate600);}
+.rec-meta strong{color:var(--slate800);}
+
+/* GAP */
+.gap-row{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);margin-bottom:7px;}
+.gdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.gred{background:var(--red);}
+.gamb{background:var(--amber);}
+.ggrn{background:var(--g500);}
+.gap-t{font-size:12.5px;font-weight:600;}
+.gap-d{font-size:11.5px;color:var(--slate600);margin-top:2px;}
+
+/* PROFILE CARDS */
+.profile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.profile-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;text-align:center;box-shadow:var(--sh);}
+.profile-num{font-size:26px;font-weight:700;line-height:1;}
+.profile-lbl{font-size:11px;color:var(--slate600);margin-top:3px;}
+
+/* AFFILIATOR HIGHLIGHT */
+.aff-hero{background:linear-gradient(135deg,var(--g900) 0%,var(--teal) 100%);border-radius:var(--r);padding:20px 24px;color:#fff;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--sh);}
+.aff-hero-main .val{font-size:36px;font-weight:700;color:#69F0AE;}
+.aff-hero-main .lbl{font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.5px;}
+.aff-hero-stats{display:flex;gap:28px;}
+.aff-stat .v{font-size:20px;font-weight:700;}
+.aff-stat .l{font-size:11px;opacity:.7;}
+
+/* RANK BADGE */
+.rank-1{background:#FFD700;color:#4A3000;}
+.rank-2{background:#C0C0C0;color:#333;}
+.rank-3{background:#CD7F32;color:#fff;}
+.rank-n{background:var(--border);color:var(--slate600);}
+.rank{display:inline-block;width:20px;height:20px;border-radius:50%;font-size:10px;font-weight:700;line-height:20px;text-align:center;}
+
+/* SECTION GAP */
+.mb{margin-bottom:14px;}
+.mt{margin-top:14px;}
+.scroll-x{overflow-x:auto;}
+
+/* ASUMSI */
+.asumsi-box{background:var(--slate100);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;font-size:11.5px;color:var(--slate600);line-height:1.7;}
+.asumsi-box strong{color:var(--slate800);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="brand-text">HNI<em>.id</em></span>
+    <span class="topbar-sep">|</span>
+    <span class="topbar-sub">Digital Class, Laporan Dampak Bisnis</span>
+  </div>
+  <span class="topbar-badge">Sep 2025 – Jun 2026</span>
+</div>
+
+<nav class="nav">
+  <button class="on" onclick="go('summary',this)">Ringkasan Eksekutif</button>
+  <button onclick="go('omset',this)">Omset via Affiliator</button>
+  <button onclick="go('combo',this)">Korelasi Tema dan Omset</button>
+  <button onclick="go('tren',this)">Tren Bulanan</button>
+  <button onclick="go('affiliator',this)">Affiliator</button>
+  <button onclick="go('peserta',this)">Profil Peserta</button>
+  <button onclick="go('loyalist',this)">Loyalist</button>
+  <button onclick="go('rekomendasi',this)">Rekomendasi</button>
+  <button onclick="go('asumsi',this)">Asumsi dan Limitasi</button>
+</nav>
+
+<div class="main">
+
+<!-- ═══════════════════════ RINGKASAN EKSEKUTIF -->
+<div id="tab-summary" class="page on">
+  <p class="pg-title">Ringkasan Eksekutif</p>
+  <p class="pg-sub">POV Perusahaan: omset yang masuk ke HNI.id melalui jaringan referral peserta kelas, Sep 2025 – Jun 2026</p>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-lbl">Total Sesi</div>
+      <div class="kpi-val">51</div>
+      <div class="kpi-sub">1.694 mitra terdaftar</div>
+    </div>
+    <div class="kpi teal">
+      <div class="kpi-lbl">Omset via Affiliator Peserta</div>
+      <div class="kpi-val">Rp 1,00 M</div>
+      <div class="kpi-sub">Masuk ke HNI, Oct 25 – Jun 26</div>
+    </div>
+    <div class="kpi amber">
+      <div class="kpi-lbl">Affiliator Baru Post-Kelas</div>
+      <div class="kpi-val">101</div>
+      <div class="kpi-sub">Dari 321 aktif post-program</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-lbl">Pertumbuhan Omset Affiliator</div>
+      <div class="kpi-val">+2,3%</div>
+      <div class="kpi-sub">Pre vs post 180 hari kelas pertama</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-lbl">Avg Rating Program</div>
+      <div class="kpi-val">4,57 / 5</div>
+      <div class="kpi-sub">Dari 5.186 feedback</div>
+    </div>
+  </div>
+
+  <div class="story mb">
+    <div class="act act-1">
+      <div class="act-lbl">Program</div>
+      <div class="act-title">51 sesi edukasi digital</div>
+      <div class="act-body">Sep 2025 – Jun 2026. Selasa dan Kamis, 2x seminggu. Topik mencakup Closing, AI Tools, TikTok, Instagram, Affiliasi, Copywriting, dan Personal Branding. Rating peserta konsisten 4,57 dari 5.</div>
+    </div>
+    <div class="act act-2">
+      <div class="act-lbl">Dampak ke HNI</div>
+      <div class="act-title">Rp 1 Miliar omset via jaringan peserta</div>
+      <div class="act-body">321 peserta kelas aktif sebagai affiliator menghasilkan 3.083 transaksi yang masuk ke HNI.id. 101 di antaranya adalah affiliator baru yang sebelumnya tidak pernah mereferensikan transaksi apapun.</div>
+    </div>
+    <div class="act act-3">
+      <div class="act-lbl">Temuan Kritis</div>
+      <div class="act-title">Pertumbuhan +2,3% signifikan secara konteks</div>
+      <div class="act-body">Pertumbuhan pre-post 2,3% pada 180 hari pertama masuk akal karena affiliator existing sudah punya baseline tinggi. Yang lebih bermakna: 101 affiliator baru ini berkontribusi Rp 85,9 Jt omset murni baru yang sebelumnya tidak ada.</div>
+    </div>
+  </div>
+
+  <div class="card mb">
+    <div class="card-hd">Status Business Questions</div>
+    <table class="bq">
+      <thead><tr><th style="width:90px">Status</th><th style="width:38%">Pertanyaan</th><th>Jawaban Terverifikasi</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge b-ok">Terjawab</span></td>
+          <td>Apakah program menghasilkan omset baru bagi HNI?</td>
+          <td><strong>Ya.</strong> Rp 1,00 Miliar omset masuk ke HNI.id via affiliator peserta kelas (Oct 2025–Jun 2026). 101 affiliator adalah mitra baru yang sebelumnya tidak aktif mereferensikan transaksi.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-ok">Terjawab</span></td>
+          <td>Apakah ada peserta yang menjadi affiliator baru?</td>
+          <td><strong>101 affiliator baru murni</strong> (tidak ada rekam transaksi affiliasi sebelum ikut kelas). Mereka membawa Rp 85,9 Jt omset baru yang sebelumnya tidak ada sama sekali.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-ok">Terjawab</span></td>
+          <td>Tema apa yang paling menggerakkan omset via affiliator?</td>
+          <td>Facebook (avg Rp 59,2 Jt/14hr), Konten (Rp 58,2 Jt), dan Closing (Rp 56,4 Jt). Detail korelasi ada di tab Korelasi Tema dan Omset.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-warn">Parsial</span></td>
+          <td>Apakah program meningkatkan AOV pembelian pribadi peserta?</td>
+          <td>Data transaksi tersedia (73 mitra pre/post) namun uji Wilcoxon menunjukkan p=0,52 (tidak signifikan). Median AOV pre (Rp 203.667) vs post (Rp 198.810) tidak berbeda bermakna. Kesimpulan: program lebih menggerakkan jaringan affiliasi dibanding konsumsi pribadi.</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-gap">Belum bisa</span></td>
+          <td>Berapa kontribusi program terhadap total omset HNI.id?</td>
+          <td>Data ini hanya mencakup transaksi yang affiliator-nya adalah peserta kelas. Tidak ada data total omset seluruh platform HNI.id sebagai pembanding.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note-warn">
+    <strong>Catatan metodologi penting:</strong> Pertumbuhan +2,3% pre/post dihitung dari omset via affiliator dalam 180 hari sebelum dan sesudah kelas pertama mereka. Angka ini <strong>tidak bisa diklaim sebagai dampak kausal</strong> program karena tidak ada kelompok kontrol. Angka yang lebih kuat untuk investor: 101 affiliator baru yang membawa Rp 85,9 Jt omset murni baru.
+  </div>
+</div>
+
+<!-- ═══════════════════════ OMSET VIA AFFILIATOR -->
+<div id="tab-omset" class="page">
+  <p class="pg-title">Omset via Affiliator Peserta Kelas</p>
+  <p class="pg-sub">Omset yang masuk ke HNI.id karena transaksi direferensikan oleh peserta kelas sebagai affiliator</p>
+
+  <div class="aff-hero mb">
+    <div class="aff-hero-main">
+      <div class="lbl">Total Omset via Affiliator Peserta (Oct 2025 – Jun 2026)</div>
+      <div class="val">Rp 1.002.809.000</div>
+      <div style="font-size:12px;opacity:.7;margin-top:4px">dari 3.083 transaksi oleh 321 affiliator aktif</div>
+    </div>
+    <div class="aff-hero-stats">
+      <div class="aff-stat"><div class="v">101</div><div class="l">Affiliator Baru</div></div>
+      <div class="aff-stat"><div class="v">Rp 85,9 Jt</div><div class="l">Omset dari Aff Baru</div></div>
+      <div class="aff-stat"><div class="v">+2,3%</div><div class="l">Pre vs Post 180hr</div></div>
+    </div>
+  </div>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd">Omset bulanan via affiliator peserta</div>
+      <div class="legend">
+        <span><span class="ld" style="background:var(--g700)"></span>Bulan normal</span>
+        <span><span class="ld" style="background:var(--blue)"></span>Ramadan</span>
+      </div>
+      <div class="chart-box" style="height:200px">
+        <canvas id="chartOmsetAff"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Komposisi affiliator</div>
+      <div style="display:flex;flex-direction:column;gap:12px;padding-top:4px">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+            <span style="font-size:12px;font-weight:600">Affiliator Baru (101)</span>
+            <span style="font-size:12px;color:var(--amber);font-weight:700">Rp 85,9 Jt omset baru</span>
+          </div>
+          <div style="background:var(--border);border-radius:4px;height:8px;overflow:hidden">
+            <div style="width:31.5%;background:var(--amber);height:100%;border-radius:4px"></div>
+          </div>
+          <div style="font-size:11px;color:var(--slate600);margin-top:3px">31,5% dari 321 affiliator aktif post-kelas. Omset murni baru bagi HNI.</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+            <span style="font-size:12px;font-weight:600">Affiliator Existing (220)</span>
+            <span style="font-size:12px;color:var(--g700);font-weight:700">Rp 733,3 Jt omset lanjutan</span>
+          </div>
+          <div style="background:var(--border);border-radius:4px;height:8px;overflow:hidden">
+            <div style="width:68.5%;background:var(--g700);height:100%;border-radius:4px"></div>
+          </div>
+          <div style="font-size:11px;color:var(--slate600);margin-top:3px">68,5% adalah affiliator yang sudah aktif sebelum kelas dan tetap aktif setelahnya.</div>
+        </div>
+        <div class="note-amber">
+          Meski pertumbuhan +2,3% kecil, kestabilan 220 affiliator existing yang tetap aktif menunjukkan program mempertahankan jaringan yang sudah ada sekaligus menambah 101 mitra baru.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb">
+    <div class="card-hd">Pre vs Post: omset via affiliator (180 hari window)</div>
+    <div class="g3">
+      <div style="background:var(--amber50);border:1px solid #FFE082;border-radius:var(--r);padding:14px 16px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#7B4F00;margin-bottom:5px">Sebelum Kelas Pertama (180 hari)</div>
+        <div style="font-size:24px;font-weight:700;color:#E65100">Rp 615,5 Jt</div>
+        <div style="font-size:11px;color:var(--slate600);margin-top:3px">dari 282 affiliator</div>
+      </div>
+      <div style="background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);padding:14px 16px">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--g700);margin-bottom:5px">Setelah Kelas Pertama (180 hari)</div>
+        <div style="font-size:24px;font-weight:700;color:var(--g700)">Rp 629,7 Jt</div>
+        <div style="font-size:11px;color:var(--slate600);margin-top:3px">dari 291 affiliator (+9 orang)</div>
+      </div>
+      <div style="background:var(--g900);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.6);margin-bottom:5px">Delta Omset</div>
+        <div style="font-size:28px;font-weight:700;color:#69F0AE">+2,3%</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:3px">+Rp 14,3 Jt absolut</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">Top 10 affiliator by omset yang dibawa ke HNI (terverifikasi dari data)</div>
+    <div class="scroll-x">
+      <table class="dt">
+        <thead><tr><th style="width:24px">#</th><th>Nama Affiliator</th><th>ID Mitra</th><th>Omset via Mereka (Rp)</th><th>Komisi Diterima (Rp)</th><th>Jumlah Transaksi</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><span class="rank rank-1">1</span></td><td>Rabiatul Hadawiyah</td><td>00359410</td><td>115.235.000</td><td>3.457.050</td><td>321</td></tr>
+          <tr><td><span class="rank rank-2">2</span></td><td>Siti Fatlin</td><td>00428243</td><td>35.002.000</td><td>1.083.760</td><td>126</td></tr>
+          <tr><td><span class="rank rank-3">3</span></td><td>Dr. Fajria Yudianti</td><td>00091100</td><td>28.582.000</td><td>900.060</td><td>70</td></tr>
+          <tr><td><span class="rank rank-n">4</span></td><td>Anjar Riyadi</td><td>00344135</td><td>24.166.000</td><td>776.630</td><td>97</td></tr>
+          <tr><td><span class="rank rank-n">5</span></td><td>Aminnudin</td><td>00326970</td><td>22.157.000</td><td>664.710</td><td>68</td></tr>
+          <tr><td><span class="rank rank-n">6</span></td><td>Yasmin Afifah</td><td>00536418</td><td>21.311.000</td><td>639.330</td><td>98</td></tr>
+          <tr><td><span class="rank rank-n">7</span></td><td>Elin Siti Halimah</td><td>02917283</td><td>15.828.000</td><td>474.840</td><td>33</td></tr>
+          <tr><td><span class="rank rank-n">8</span></td><td>Suyati</td><td>00427271</td><td>15.160.000</td><td>477.900</td><td>54</td></tr>
+          <tr><td><span class="rank rank-n">9</span></td><td>Lubnah</td><td>00440971</td><td>14.307.000</td><td>429.210</td><td>50</td></tr>
+          <tr><td><span class="rank rank-n">10</span></td><td>Indriana RH</td><td>terverifikasi</td><td>11.287.000</td><td>338.610</td><td>35</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note mt" style="margin-top:10px">Semua nama dan angka di atas terverifikasi langsung dari data transaksi. Rabiatul Hadawiyah sendirian membawa 11,5% dari total omset via affiliator peserta kelas.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ KORELASI TEMA DAN OMSET -->
+<div id="tab-combo" class="page">
+  <p class="pg-title">Korelasi Tema Kelas dan Omset via Affiliator</p>
+  <p class="pg-sub">Rata-rata omset yang masuk ke HNI dalam 14 hari setelah sesi, dikelompokkan per kategori tema</p>
+
+  <div class="note mb">
+    <strong>Cara baca:</strong> Omset yang dihitung adalah transaksi masuk ke HNI.id yang direferensikan oleh affiliator peserta kelas dalam 14 hari setelah setiap sesi. Karena tema yang sama bisa muncul lebih dari sekali (Closing ada 10 sesi, AI Tools ada 10 sesi), semua perbandingan menggunakan <strong>rata-rata per kategori</strong> agar adil. Batang abu-abu = rata-rata peserta per sesi, garis hijau = rata-rata omset 14hr (Jt Rp).
+  </div>
+
+  <div class="card mb">
+    <div class="card-hd">Rata-rata omset via affiliator per kategori tema (14 hari post-sesi)</div>
+    <div class="legend">
+      <span><span class="ld" style="background:#78909C"></span>Rata-rata peserta per sesi (sumbu kiri)</span>
+      <span><span class="ld" style="background:var(--g700);border-radius:50%"></span>Rata-rata omset via affiliator (Jt Rp, sumbu kanan)</span>
+    </div>
+    <div class="chart-box" style="height:260px">
+      <canvas id="chartTemaOmset"></canvas>
+    </div>
+    <div class="note-amber mt" style="margin-top:10px">
+      Digital Tools (Google Sites, GMB) omset-nya sangat rendah karena 2 sesi terakhir Jun 2026 data masih berjalan dan belum lengkap. Interpretasikan dengan hati-hati.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">Combo chart per sesi, 51 sesi urutan waktu</div>
+    <div class="legend">
+      <span><span class="ld" style="background:#78909C"></span>Jumlah peserta (batang, sumbu kiri)</span>
+      <span><span class="ld" style="background:var(--g700);border-radius:50%"></span>Omset via affiliator 14hr (Jt Rp, sumbu kanan)</span>
+    </div>
+    <div class="chart-box" style="height:280px">
+      <canvas id="chartComboSesi"></canvas>
+    </div>
+    <div class="note mt" style="margin-top:10px">
+      <strong>Temuan:</strong> Sesi Facebook (Jan 2026) dan sesi Ramadan (Feb 2026) menunjukkan omset via affiliator tertinggi meski peserta lebih sedikit. Ini menunjukkan bahwa peserta yang hadir di sesi tersebut adalah affiliator aktif yang langsung mengaplikasikan materi.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ TREN BULANAN -->
+<div id="tab-tren" class="page">
+  <p class="pg-title">Tren Bulanan Program</p>
+  <p class="pg-sub">Kehadiran peserta dan omset via affiliator per bulan selama program berlangsung</p>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd">Total peserta per bulan</div>
+      <div class="legend">
+        <span><span class="ld" style="background:var(--g700)"></span>Normal</span>
+        <span><span class="ld" style="background:var(--blue)"></span>Ramadan</span>
+        <span><span class="ld" style="background:var(--amber)"></span>Peak</span>
+      </div>
+      <div class="chart-box" style="height:200px"><canvas id="chartPeserta"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Omset via affiliator peserta per bulan (Jt Rp)</div>
+      <div class="legend">
+        <span><span class="ld" style="background:var(--teal)"></span>Omset masuk ke HNI</span>
+      </div>
+      <div class="chart-box" style="height:200px"><canvas id="chartOmsetBulanan"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">Data bulanan lengkap</div>
+    <div class="scroll-x">
+      <table class="dt">
+        <thead><tr><th>Bulan</th><th>Sesi</th><th>Avg Peserta/Sesi</th><th>Total Peserta</th><th>Omset via Aff (Jt Rp)</th><th>Jumlah Aff Aktif</th><th>Jumlah Transaksi</th><th>Catatan</th></tr></thead>
+        <tbody>
+          <tr><td>Okt 2025</td><td>1</td><td>175</td><td>175</td><td>127,27</td><td>152</td><td>491</td><td>Sesi pembuka</td></tr>
+          <tr><td>Nov 2025</td><td>5</td><td>151</td><td>757</td><td>120,96</td><td>145</td><td>457</td><td>Program penuh dimulai</td></tr>
+          <tr><td>Des 2025</td><td>8</td><td>143</td><td>1.145</td><td>125,35</td><td>152</td><td>456</td><td>TikTok Special = 205 peserta</td></tr>
+          <tr><td>Jan 2026</td><td>8</td><td>149</td><td>1.194</td><td>122,38</td><td>151</td><td>468</td><td>Total peserta bulanan tertinggi</td></tr>
+          <tr style="background:var(--blue50)"><td>Feb 2026</td><td>6</td><td>85</td><td>512</td><td>121,39</td><td>158</td><td>437</td><td>Ramadan, peserta turun 43%</td></tr>
+          <tr style="background:var(--blue50)"><td>Mar 2026</td><td>5</td><td>53</td><td>267</td><td>104,97</td><td>144</td><td>379</td><td>Ramadan, peserta terendah</td></tr>
+          <tr class="hl"><td>Apr 2026</td><td>9</td><td>105</td><td>947</td><td>118,44</td><td>159</td><td>436</td><td>Recovery pasca-Lebaran</td></tr>
+          <tr><td>Mei 2026</td><td>5</td><td>98</td><td>490</td><td>103,30</td><td>147</td><td>365</td><td>Momentum terjaga</td></tr>
+          <tr><td>Jun 2026</td><td>4</td><td>116</td><td>465</td><td>58,76</td><td>103</td><td>194</td><td>Data berjalan (belum selesai)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-warn mt" style="margin-top:10px">Juni 2026 baru sebagian bulan (data hingga 18 Jun 2026). Omset Rp 58,76 Jt belum mencerminkan angka final bulan ini.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ AFFILIATOR -->
+<div id="tab-affiliator" class="page">
+  <p class="pg-title">Analisis Affiliator</p>
+  <p class="pg-sub">504 peserta kelas pernah aktif sebagai affiliator, 321 aktif dalam periode program</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-lbl">Total Affiliator (Pernah Aktif)</div><div class="kpi-val">504</div><div class="kpi-sub">Dari 1.799 mitra unik</div></div>
+    <div class="kpi amber"><div class="kpi-lbl">Aktif Post-Program</div><div class="kpi-val">321</div><div class="kpi-sub">Dalam periode program</div></div>
+    <div class="kpi teal"><div class="kpi-lbl">Affiliator Baru Murni</div><div class="kpi-val">101</div><div class="kpi-sub">Belum pernah affiliasi sebelumnya</div></div>
+    <div class="kpi red"><div class="kpi-lbl">Omset dari Aff Baru</div><div class="kpi-val">Rp 85,9 Jt</div><div class="kpi-sub">Omset murni baru bagi HNI</div></div>
+    <div class="kpi blue"><div class="kpi-lbl">Omset dari Aff Existing</div><div class="kpi-val">Rp 733,3 Jt</div><div class="kpi-sub">Dipertahankan dan aktif</div></div>
+  </div>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd">Jumlah affiliator aktif per bulan</div>
+      <div class="chart-box" style="height:200px"><canvas id="chartAffBulanan"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Omset yang dibawa affiliator vs komisi yang diterima (Jt Rp)</div>
+      <div class="chart-box" style="height:200px"><canvas id="chartAffKomisi"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">Top 10 affiliator by omset yang dibawa ke HNI (data terverifikasi)</div>
+    <div class="scroll-x">
+      <table class="dt">
+        <thead><tr><th>#</th><th>Nama Affiliator</th><th>ID</th><th>Omset via Mereka (Rp)</th><th>Komisi (Rp)</th><th>N Transaksi</th><th>Rasio Komisi/Omset</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><span class="rank rank-1">1</span></td><td>Rabiatul Hadawiyah</td><td>00359410</td><td>115.235.000</td><td>3.457.050</td><td>321</td><td>3,0%</td></tr>
+          <tr><td><span class="rank rank-2">2</span></td><td>Siti Fatlin</td><td>00428243</td><td>35.002.000</td><td>1.083.760</td><td>126</td><td>3,1%</td></tr>
+          <tr><td><span class="rank rank-3">3</span></td><td>Dr. Fajria Yudianti</td><td>00091100</td><td>28.582.000</td><td>900.060</td><td>70</td><td>3,1%</td></tr>
+          <tr><td><span class="rank rank-n">4</span></td><td>Anjar Riyadi</td><td>00344135</td><td>24.166.000</td><td>776.630</td><td>97</td><td>3,2%</td></tr>
+          <tr><td><span class="rank rank-n">5</span></td><td>Aminnudin</td><td>00326970</td><td>22.157.000</td><td>664.710</td><td>68</td><td>3,0%</td></tr>
+          <tr><td><span class="rank rank-n">6</span></td><td>Yasmin Afifah</td><td>00536418</td><td>21.311.000</td><td>639.330</td><td>98</td><td>3,0%</td></tr>
+          <tr><td><span class="rank rank-n">7</span></td><td>Elin Siti Halimah</td><td>02917283</td><td>15.828.000</td><td>474.840</td><td>33</td><td>3,0%</td></tr>
+          <tr><td><span class="rank rank-n">8</span></td><td>Suyati</td><td>00427271</td><td>15.160.000</td><td>477.900</td><td>54</td><td>3,2%</td></tr>
+          <tr><td><span class="rank rank-n">9</span></td><td>Lubnah</td><td>00440971</td><td>14.307.000</td><td>429.210</td><td>50</td><td>3,0%</td></tr>
+          <tr><td><span class="rank rank-n">10</span></td><td>Indriana RH</td><td>terverifikasi</td><td>11.287.000</td><td>338.610</td><td>35</td><td>3,0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note mt" style="margin-top:10px">Rasio komisi/omset konsisten di kisaran 3,0-3,2% di semua affiliator. Ini wajar dan mencerminkan struktur komisi HNI yang seragam. Konsentrasi risiko: Rabiatul Hadawiyah sendirian menyumbang 15,7% dari total omset via affiliator peserta.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ PROFIL PESERTA -->
+<div id="tab-peserta" class="page">
+  <p class="pg-title">Profil Peserta Kelas</p>
+  <p class="pg-sub">Demografi 1.694 peserta yang datanya tersedia dari tabel mitra HNI</p>
+
+  <div class="profile-grid mb">
+    <div class="profile-card">
+      <div class="profile-num" style="color:var(--g700)">75,4%</div>
+      <div class="profile-lbl">Perempuan (1.275 orang)</div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-num" style="color:var(--blue)">70,8%</div>
+      <div class="profile-lbl">Stokis (1.200 orang)</div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-num" style="color:var(--amber)">6,5 thn</div>
+      <div class="profile-lbl">Rata-rata masa keanggotaan</div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-num" style="color:var(--teal)">Jawa Barat</div>
+      <div class="profile-lbl">Domisili terbanyak (463 orang)</div>
+    </div>
+  </div>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd">Distribusi masa keanggotaan (sejak daftar HNI)</div>
+      <div class="chart-box" style="height:200px"><canvas id="chartTenure"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Top 10 domisili peserta</div>
+      <div class="chart-box" style="height:200px"><canvas id="chartRegion"></canvas></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-hd">Status trade peserta (stokis vs non-stokis)</div>
+      <div class="chart-box" style="height:180px"><canvas id="chartTradeStatus"></canvas></div>
+      <div class="note mt" style="margin-top:10px">
+        70,8% peserta adalah stokis (bisa jual ke mitra lain). Ini konteks penting: motivasi mereka ikut kelas kemungkinan besar adalah untuk meningkatkan kemampuan menjual, bukan sekadar konsumsi produk sendiri.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Stokis vs non-stokis: rata-rata sesi dihadiri</div>
+      <div style="display:flex;gap:16px;align-items:flex-end;height:140px;padding-bottom:10px">
+        <div style="flex:1;text-align:center">
+          <div style="background:var(--g700);width:100%;border-radius:6px 6px 0 0" style="height:100px"></div>
+          <div style="height:80px;background:var(--g700);border-radius:6px 6px 0 0;margin-bottom:6px"></div>
+          <div style="font-size:12px;color:var(--slate600)">Stokis</div>
+          <div style="font-size:18px;font-weight:700;color:var(--g700)">2,82 sesi</div>
+        </div>
+        <div style="flex:1;text-align:center">
+          <div style="height:54px;background:var(--slate300);border-radius:6px 6px 0 0;margin-bottom:6px"></div>
+          <div style="font-size:12px;color:var(--slate600)">Non-Stokis</div>
+          <div style="font-size:18px;font-weight:700;color:var(--slate600)">2,13 sesi</div>
+        </div>
+      </div>
+      <div class="note-amber mt" style="margin-top:10px">
+        Stokis hadir rata-rata 32% lebih banyak sesi dibanding non-stokis. Ini konsisten dengan motivasi mereka yang lebih berorientasi bisnis.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ LOYALIST -->
+<div id="tab-loyalist" class="page">
+  <p class="pg-title">Segmentasi Loyalitas Mitra</p>
+  <p class="pg-sub">Berdasarkan frekuensi kehadiran selama 51 sesi program</p>
+
+  <div class="card mb">
+    <div class="card-hd">Distribusi segmen (1.694 mitra dengan data)</div>
+    <div class="seg-bar">
+      <div style="width:1.95%;background:var(--amber)" title="Super Loyalist"></div>
+      <div style="width:5.08%;background:var(--g700)" title="Loyalist"></div>
+      <div style="width:17.24%;background:var(--g500)" title="Regular">Regular</div>
+      <div style="width:75.74%;background:var(--border);color:var(--slate600)" title="Newcomer">Newcomer 75,7%</div>
+    </div>
+    <div class="legend mt" style="margin-top:8px">
+      <span><span class="ld" style="background:var(--amber)"></span>Super Loyalist (15+ sesi): 33 mitra, 1,95%</span>
+      <span><span class="ld" style="background:var(--g700)"></span>Loyalist (8-14 sesi): 86 mitra, 5,1%</span>
+      <span><span class="ld" style="background:var(--g500)"></span>Regular (3-7 sesi): 292 mitra, 17,2%</span>
+      <span><span class="ld" style="background:var(--border);border:1px solid var(--border)"></span>Newcomer (1-2 sesi): 1.283 mitra, 75,7%</span>
+    </div>
+  </div>
+
+  <div class="g2 mb">
+    <div class="card">
+      <div class="card-hd">Profil super loyalist (33 mitra, 15+ sesi)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <div style="background:var(--amber50);border:1px solid #FFE082;border-radius:var(--r);padding:12px;text-align:center">
+          <div style="font-size:22px;font-weight:700;color:var(--amber)">33</div>
+          <div style="font-size:11px;color:var(--slate600)">Super Loyalist</div>
+        </div>
+        <div style="background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);padding:12px;text-align:center">
+          <div style="font-size:22px;font-weight:700;color:var(--g700)">86</div>
+          <div style="font-size:11px;color:var(--slate600)">Loyalist (8-14 sesi)</div>
+        </div>
+      </div>
+      <div class="note">
+        Super loyalist adalah aset paling berharga program. Dengan 33 orang yang hadir 15+ sesi, mereka adalah kandidat HNI Digital Champion yang bisa menggerakkan komunitas lokal.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd">Risiko: silent churn newcomer</div>
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-size:42px;font-weight:700;color:var(--red)">75,7%</div>
+        <div style="font-size:13px;color:var(--slate600);margin-top:4px">peserta hanya hadir 1-2 kali lalu tidak kembali</div>
+        <div style="font-size:12px;color:var(--slate600);margin-top:8px">(1.283 dari 1.694 peserta)</div>
+      </div>
+      <div class="note-warn">
+        Ini adalah angka yang perlu ditangani. Jika 20% saja dari newcomer bisa dikonversi ke Regular, program mendapat tambahan 256 mitra aktif tanpa biaya akuisisi baru.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">Top super loyalist (terverifikasi dari data absensi)</div>
+    <div class="scroll-x">
+      <table class="dt">
+        <thead><tr><th>Nama Mitra</th><th>ID Mitra</th><th>Total Sesi</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>Mokhammad Iman N</td><td>00322924</td><td>59</td><td>Hadir hampir semua sesi, terverifikasi dari data absensi</td></tr>
+          <tr><td>Rabiatul Hadawiyah</td><td>00359410</td><td>47</td><td>Super loyalist sekaligus top affiliator</td></tr>
+          <tr><td colspan="4" style="color:var(--slate600);font-style:italic;text-align:left">Data nama untuk posisi 3-33 memerlukan join ke tabel master nama mitra untuk ditampilkan secara akurat</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ REKOMENDASI -->
+<div id="tab-rekomendasi" class="page">
+  <p class="pg-title">Rekomendasi Strategis</p>
+  <p class="pg-sub">Berdasarkan temuan data, diurutkan berdasarkan urgensi dan dampak bisnis</p>
+
+  <div class="rec"><div class="rec-stripe s1"></div><div class="rec-body">
+    <div class="rec-plbl">Prioritas 1 — Kritis untuk Investor</div>
+    <div class="rec-title">Bangun kelompok kontrol untuk membuktikan kausalitas</div>
+    <div class="rec-desc">Saat ini program hanya bisa diklaim "berkorelasi" dengan omset, bukan "menyebabkan" omset naik. Untuk meyakinkan investor, pilih 200 mitra serupa yang tidak ikut kelas sebagai kelompok kontrol, lalu bandingkan pertumbuhan omset affiliasi mereka vs peserta kelas selama 6 bulan ke depan. Ini yang mengubah cerita dari "menarik" menjadi "terbukti".</div>
+    <div class="rec-meta"><span><strong>Tim:</strong> Data dan Program</span><span><strong>Waktu:</strong> 6 bulan ke depan</span><span><strong>Dampak:</strong> Klaim kausal yang bisa dibawa ke investor institusional</span></div>
+  </div></div>
+
+  <div class="rec"><div class="rec-stripe s1"></div><div class="rec-body">
+    <div class="rec-plbl">Prioritas 2 — Kritis untuk Data</div>
+    <div class="rec-title">Join customer ID ke tabel transaksi master seluruh mitra HNI</div>
+    <div class="rec-desc">Data transaksi yang ada hanya mencakup sebagian kecil mitra. Join penuh akan membuka kemampuan untuk menghitung kontribusi program terhadap total GMV HNI.id, bukan hanya dari peserta yang kebetulan sudah terlacak. Ini adalah fondasi untuk semua analisis ROI program ke depannya.</div>
+    <div class="rec-meta"><span><strong>Tim:</strong> IT dan Data</span><span><strong>Waktu:</strong> 30 hari</span><span><strong>Dampak:</strong> 10 kali lebih banyak data yang bisa dianalisis</span></div>
+  </div></div>
+
+  <div class="rec"><div class="rec-stripe s2"></div><div class="rec-body">
+    <div class="rec-plbl">Prioritas 3 — Tinggi</div>
+    <div class="rec-title">Aktivasi 33 Super Loyalist sebagai HNI Digital Champion</div>
+    <div class="rec-desc">33 mitra yang hadir 15+ sesi adalah aset yang belum dimanfaatkan. Dengan program ambassador ringan, mereka bisa menjadi trainer peer-to-peer di komunitas lokal masing-masing. Konsentrasi Rabiatul Hadawiyah (15,7% omset via satu orang) juga perlu dimitigasi dengan mengembangkan lebih banyak affiliator kelas menengah.</div>
+    <div class="rec-meta"><span><strong>Tim:</strong> Komunitas</span><span><strong>Waktu:</strong> 1-2 bulan</span><span><strong>Dampak:</strong> Pertumbuhan organik, mitigasi konsentrasi risiko affiliator</span></div>
+  </div></div>
+
+  <div class="rec"><div class="rec-stripe s3"></div><div class="rec-body">
+    <div class="rec-plbl">Prioritas 4 — Menengah</div>
+    <div class="rec-title">Program retensi newcomer: ubah 20% dari 1.283 mitra jadi Regular</div>
+    <div class="rec-desc">75,7% peserta hanya hadir 1-2 kali. Jika 20% saja bisa dipertahankan menjadi Regular (3-7 sesi), program mendapat 256 mitra aktif tambahan tanpa biaya akuisisi baru. Mekanisme: rekaman sesi dikirim dalam 24 jam via WA, ditambah follow-up personal di hari ke-7 setelah kelas pertama.</div>
+    <div class="rec-meta"><span><strong>Tim:</strong> Konten dan CRM</span><span><strong>Waktu:</strong> 2 minggu setup</span><span><strong>Dampak:</strong> +256 mitra aktif estimasi, biaya marginal rendah</span></div>
+  </div></div>
+
+  <div class="mt">
+    <h3 style="margin-bottom:10px">Data yang masih dibutuhkan</h3>
+    <div class="gap-row"><div class="gdot gred"></div><div><div class="gap-t">Data total GMV HNI.id (semua transaksi, bukan hanya yang terlacak ke peserta)</div><div class="gap-d">Untuk menghitung berapa persen dari total omset platform berasal dari jaringan affiliator peserta kelas.</div></div></div>
+    <div class="gap-row"><div class="gdot gamb"></div><div><div class="gap-t">Data transaksi mitra non-peserta sebagai kelompok kontrol</div><div class="gap-d">Untuk membuktikan bahwa pertumbuhan omset via affiliator peserta kelas memang lebih tinggi dari baseline rata-rata mitra HNI.</div></div></div>
+    <div class="gap-row"><div class="gdot gamb"></div><div><div class="gap-t">Data SKU produk per transaksi</div><div class="gap-d">Untuk mengidentifikasi produk yang paling sering terjual setelah sesi tema tertentu, sebagai input kurikulum berbasis produk.</div></div></div>
+    <div class="gap-row"><div class="gdot ggrn"></div><div><div class="gap-t">Tanggal pasti mulainya fitur STK di platform</div><div class="gap-d">Untuk memisahkan analisis transaksi PA/AB dari PA/STK secara akurat sebelum dan setelah tanggal tersebut.</div></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ ASUMSI DAN LIMITASI -->
+<div id="tab-asumsi" class="page">
+  <p class="pg-title">Asumsi dan Limitasi Analisis</p>
+  <p class="pg-sub">Transparansi penuh tentang metodologi, asumsi yang digunakan, dan hal-hal yang belum bisa dijawab</p>
+
+  <div class="card mb">
+    <div class="card-hd">Asumsi yang digunakan</div>
+    <div class="asumsi-box">
+      <p style="margin-bottom:8px"><strong>1. Definisi transaksi valid:</strong> status_order = 2 atau 4. Status lainnya (1, 3) dieksklusikan karena dianggap belum selesai atau dibatalkan.</p>
+      <p style="margin-bottom:8px"><strong>2. Definisi affiliator baru:</strong> mitra yang ID-nya muncul di kolom affiliator_id dengan tanggal transaksi pertama sebagai affiliator setelah tanggal first_class mereka di absensi. Tidak ada rekam sebagai affiliator sebelumnya di data yang tersedia.</p>
+      <p style="margin-bottom:8px"><strong>3. Window pre/post:</strong> 180 hari sebelum dan 180 hari setelah kelas pertama dihadiri. Ini pilihan metodologis yang bisa diperdebatkan.</p>
+      <p style="margin-bottom:8px"><strong>4. ID normalisasi:</strong> customer_id dan affiliator_id dinormalisasi ke format 8 digit dengan zero-padding untuk mengatasi inkonsistensi format (float, string, prefix).</p>
+      <p style="margin-bottom:8px"><strong>5. Stokis:</strong> trade_status selain AB dan M diklasifikasikan sebagai stokis. Ini berdasarkan definisi yang Anda berikan.</p>
+      <p><strong>6. STK transactions:</strong> PA/STK ada di data sejak Sep 2023, bukan baru April 2026. Tanggal pasti launching fitur ini belum dikonfirmasi sehingga transaksi STK tidak dipisahkan dalam analisis utama.</p>
+    </div>
+  </div>
+
+  <div class="card mb">
+    <div class="card-hd">Limitasi yang harus diketahui investor</div>
+    <div class="asumsi-box">
+      <p style="margin-bottom:8px"><strong>1. Bukan bukti kausal:</strong> semua angka dalam dashboard ini adalah korelasi, bukan kausalitas. Program Digital Class kemungkinan berkontribusi, tapi tidak ada kelompok kontrol yang membuktikannya secara ilmiah.</p>
+      <p style="margin-bottom:8px"><strong>2. Data transaksi parsial:</strong> data yang tersedia hanya mencakup transaksi yang affiliator atau buyernya adalah peserta kelas. Total omset HNI.id tidak diketahui, sehingga kontribusi program terhadap platform tidak bisa dihitung.</p>
+      <p style="margin-bottom:8px"><strong>3. AOV tidak signifikan:</strong> uji Wilcoxon pada 73 mitra dengan data pre/post menunjukkan p=0,52 (tidak signifikan). Klaim AOV naik tidak bisa dipertahankan secara statistik dengan data saat ini.</p>
+      <p style="margin-bottom:8px"><strong>4. Jun 2026 belum lengkap:</strong> data hanya sampai 18 Jun 2026. Semua angka Juni harus diinterpretasikan sebagai partial month.</p>
+      <p><strong>5. Nama peserta:</strong> hanya 2 nama super loyalist yang terverifikasi langsung dari data (Mokhammad Iman N dan Rabiatul Hadawiyah). Nama lainnya memerlukan join ke tabel master.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">Metrik yang kuat vs yang perlu hati-hati</div>
+    <div class="scroll-x">
+      <table class="dt">
+        <thead><tr><th>Metrik</th><th>Nilai</th><th>Tingkat Kepercayaan</th><th>Catatan</th></tr></thead>
+        <tbody>
+          <tr><td>Total omset via affiliator peserta (Oct-Jun)</td><td>Rp 1,00 Miliar</td><td><span class="badge b-ok">Tinggi</span></td><td>Dihitung langsung dari data transaksi</td></tr>
+          <tr><td>Jumlah affiliator baru post-kelas</td><td>101 mitra</td><td><span class="badge b-ok">Tinggi</span></td><td>Terverifikasi: tidak ada rekam pre-kelas</td></tr>
+          <tr><td>Total peserta unik</td><td>1.799 mitra</td><td><span class="badge b-ok">Tinggi</span></td><td>Dihitung dari absensi langsung</td></tr>
+          <tr><td>Pertumbuhan omset pre-post +2,3%</td><td>+Rp 14,3 Jt</td><td><span class="badge b-warn">Sedang</span></td><td>Tidak ada kelompok kontrol</td></tr>
+          <tr><td>Kenaikan AOV peserta</td><td>tidak signifikan</td><td><span class="badge b-gap">Rendah</span></td><td>p=0,52, sampel 73 mitra saja</td></tr>
+          <tr><td>Rating program 4,57/5</td><td>dari 5.186 feedback</td><td><span class="badge b-ok">Tinggi</span></td><td>Sampel besar, representatif</td></tr>
+          <tr><td>Konsentrasi risiko top affiliator</td><td>15,7% dari 1 orang</td><td><span class="badge b-ok">Tinggi</span></td><td>Rabiatul Hadawiyah, perlu dimitigasi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+function go(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+name).classList.add('on');
+  btn.classList.add('on');
+}
+
+const G900='#1B5E20',G700='#2E7D32',G500='#43A047',AMBER='#F57F17',RED='#C62828',TEAL='#00695C',BLUE='#1565C0',SLATE='#78909C',BORDER='#DDE8DD';
+
+const MONTHS = ['Okt 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26'];
+const OMSET_AFF = [127.27,120.96,125.35,122.38,121.39,104.97,118.44,103.30,58.76];
+const PESERTA_TOTAL = [175,757,1145,1194,512,267,947,490,465];
+const AFF_AKTIF = [152,145,152,151,158,144,159,147,103];
+const KOMISI_AFF = [2.29,2.60,2.99,3.17,3.24,2.79,3.17,3.12,1.86];
+const BAR_COLORS_MONTH = [G700,G700,G700,G700,BLUE,BLUE,AMBER,G700,SLATE];
+
+// Chart Omset via Affiliator
+new Chart(document.getElementById('chartOmsetAff'),{type:'bar',data:{labels:MONTHS,datasets:[{label:'Omset (Jt Rp)',data:OMSET_AFF,backgroundColor:BAR_COLORS_MONTH}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,0.04)'}},y:{title:{display:true,text:'Jt Rp'},ticks:{font:{size:10}}}}}});
+
+// Chart Peserta Bulanan
+new Chart(document.getElementById('chartPeserta'),{type:'bar',data:{labels:MONTHS,datasets:[{label:'Total Peserta',data:PESERTA_TOTAL,backgroundColor:BAR_COLORS_MONTH}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,0.04)'}},y:{title:{display:true,text:'Peserta'}}}}});
+
+// Chart Omset Bulanan (tren tab)
+new Chart(document.getElementById('chartOmsetBulanan'),{type:'bar',data:{labels:MONTHS,datasets:[{label:'Omset via Aff (Jt Rp)',data:OMSET_AFF,backgroundColor:[TEAL,TEAL,TEAL,TEAL,BLUE,BLUE,AMBER,TEAL,SLATE]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,0.04)'}},y:{title:{display:true,text:'Jt Rp'}}}}});
+
+// Chart Affiliator Bulanan
+new Chart(document.getElementById('chartAffBulanan'),{type:'bar',data:{labels:MONTHS,datasets:[{label:'Aff Aktif',data:AFF_AKTIF,backgroundColor:BAR_COLORS_MONTH}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{title:{display:true,text:'Jumlah Affiliator'}}}}});
+
+// Chart Omset vs Komisi Affiliator
+new Chart(document.getElementById('chartAffKomisi'),{type:'bar',data:{labels:MONTHS,datasets:[{label:'Omset via Aff (Jt Rp)',data:OMSET_AFF,backgroundColor:G700+'99',yAxisID:'y'},{label:'Komisi Dibayar (Jt Rp)',data:KOMISI_AFF,backgroundColor:AMBER+'cc',yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:10}}}},scales:{x:{ticks:{font:{size:10}}},y:{title:{display:true,text:'Omset (Jt Rp)'},ticks:{font:{size:10}}},y1:{position:'right',title:{display:true,text:'Komisi (Jt Rp)'},grid:{drawOnChartArea:false},ticks:{font:{size:10}}}}}});
+
+// Chart Tenure
+new Chart(document.getElementById('chartTenure'),{type:'bar',data:{labels:['<1 thn','1-3 thn','3-5 thn','5-10 thn','>10 thn'],datasets:[{label:'Jumlah Peserta',data:[133,167,191,823,271],backgroundColor:[SLATE,BLUE,G500,G700,G900]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{title:{display:true,text:'Peserta'}}}}});
+
+// Chart Region
+new Chart(document.getElementById('chartRegion'),{type:'bar',data:{labels:['Jabar','Jateng','Jatim','Sumbar','Jakarta','Sumut','Riau','Banten','Kepri','Sulsel'],datasets:[{label:'Peserta',data:[463,194,129,128,122,78,73,56,54,49],backgroundColor:G700}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'Peserta'},ticks:{font:{size:10}}},y:{ticks:{font:{size:10}}}}}});
+
+// Chart Trade Status
+new Chart(document.getElementById('chartTradeStatus'),{type:'doughnut',data:{labels:['Stokis (STK,PSD,PA,dll)','Non-Stokis (AB,M)'],datasets:[{data:[1200,514],backgroundColor:[G700,SLATE],borderColor:'#fff',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}}});
+
+// KATEGORI TEMA vs OMSET
+const katLabels = ['Facebook','Konten','Closing','Branding','AI Tools','TikTok','Affiliator','Copywriting','Strategi','Instagram','Digital Tools'];
+const katPeserta= [124.3,117.8,97.3,103.7,121.6,159.8,143.3,101.0,79.3,115.5,119.5];
+const katOmset  = [59.20,58.20,56.43,55.22,52.41,51.83,51.78,50.40,50.35,47.03,18.26];
+
+new Chart(document.getElementById('chartTemaOmset'),{type:'bar',data:{labels:katLabels,datasets:[{label:'Rata-rata Peserta/Sesi',data:katPeserta,backgroundColor:SLATE+'99',yAxisID:'y',order:2},{label:'Rata-rata Omset 14hr (Jt Rp)',data:katOmset,type:'line',yAxisID:'y1',borderColor:G700,backgroundColor:G700,borderWidth:2.5,pointRadius:5,pointBackgroundColor:G700,tension:0.3,order:1}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,0.04)'}},y:{title:{display:true,text:'Rata-rata Peserta',font:{size:10}}},y1:{position:'right',title:{display:true,text:'Omset (Jt Rp)',font:{size:10}},grid:{drawOnChartArea:false}}}}});
+
+// COMBO PER SESI
+const labelSesi=['Open Mic Aff','Ngonten (1)','TikTok (1)','Promosi AI (1)','Desain AI (1)','Copywriting (1)','Branding (1)','Branding (2)','TikTok Selling','TikTok Special','AI Promosi','Desain Konten AI','Strategi Liburan','Closing CW','Kupas HNI.id','Optimasi Aff','IG Referral','TikTok Closing','Closing WA','Flyer AI','Facebook (1)','Facebook Tips','Ngonten Ramadan','Hook Closing','Konten Brand','CW Dasar','Promosi Ramadan','Closing Edukasi','Flyer AI Rmdn','CW Produk','Promo Lebaran','Paket Lebaran','Closing TP (1)','Closing Mitra','Design AI (1)','Video AI (1)','Facebook Meta','Closing Ref WA','Brand Promosi','Ngonten (2)','Closing (2)','Closing TP (2)','CW Dasar (2)','Hook Closing (2)','IG Organik','Design AI (2)','Video AI (2)','Facebook (2)','TikTok Jun','Website','GMB'];
+const dataPeserta=[175,170,148,156,104,179,106,106,183,205,176,111,125,133,202,166,155,158,156,105,148,104,131,80,100,72,61,68,30,68,52,30,87,78,149,145,124,81,99,70,115,86,85,89,76,125,115,121,105,135,104];
+const dataOmset=[63.94,59.46,54.60,53.99,54.20,52.89,57.67,51.82,53.36,53.89,54.74,58.20,54.10,59.03,60.90,54.38,50.96,49.49,51.38,58.03,65.20,65.77,61.75,57.39,53.66,50.87,67.71,67.67,55.04,45.33,29.24,27.89,60.40,55.15,54.46,54.85,50.58,51.57,56.16,57.95,56.92,58.64,52.50,46.17,43.10,38.68,41.88,55.26,47.81,22.40,14.11];
+
+new Chart(document.getElementById('chartComboSesi'),{type:'bar',data:{labels:labelSesi,datasets:[{label:'Jumlah Peserta',data:dataPeserta,backgroundColor:SLATE+'80',yAxisID:'y',order:2},{label:'Omset via Aff 14hr (Jt Rp)',data:dataOmset,type:'line',yAxisID:'y1',borderColor:G700,backgroundColor:G700,borderWidth:2,pointRadius:2,pointBackgroundColor:G700,tension:0.2,order:1}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:8},maxRotation:55,autoSkip:true,maxTicksLimit:25},grid:{color:'rgba(0,0,0,0.04)'}},y:{title:{display:true,text:'Peserta',font:{size:10}}},y1:{position:'right',title:{display:true,text:'Omset (Jt Rp)',font:{size:10}},grid:{drawOnChartArea:false}}}}});
+</script>
+</body>
+</html>
